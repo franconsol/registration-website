@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Member login page">
+  <title>Member Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="centered-page">
+    <section class="card compact-card" aria-labelledby="login-title">
+      <a class="back-link" href="index.html">← Registration</a>
+      <div class="brand-mark small" aria-hidden="true">R</div>
+      <div class="card-heading">
+        <p class="eyebrow">MEMBER ACCESS</p>
+        <h1 id="login-title">Sign in</h1>
+        <p>Use the email and password you registered with.</p>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">Email address</label>
+          <input id="login-email" type="email" autocomplete="email" required placeholder="name@example.com">
+        </div>
+
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="password-wrap">
+            <input id="login-password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+            <button class="show-password" type="button" data-password-toggle="login-password" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <div id="login-message" class="message" role="status" aria-live="polite"></div>
+        <button id="login-button" class="primary-button" type="submit">Sign in</button>
+      </form>
+
+      <div id="member-area" class="member-area hidden">
+        <h2>Welcome</h2>
+        <p>You are successfully signed in.</p>
+        <dl id="member-details" class="details-list"></dl>
+        <button id="member-signout" class="secondary-button" type="button">Sign out</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="login.js"></script>
+</body>
+</html>

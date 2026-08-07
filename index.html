@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simple online member registration form">
+  <title>Member Registration</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="info-panel" aria-labelledby="welcome-title">
+      <div class="brand-mark" aria-hidden="true">R</div>
+      <p class="eyebrow">ONLINE REGISTRATION</p>
+      <h1 id="welcome-title">Join our community</h1>
+      <p class="intro">Create an account from any phone or computer. Your registration will be saved securely in the online database.</p>
+
+      <div class="feature-list">
+        <div class="feature"><span>1</span><p>Complete the registration form</p></div>
+        <div class="feature"><span>2</span><p>Confirm your email address</p></div>
+        <div class="feature"><span>3</span><p>Your details appear in the admin dashboard</p></div>
+      </div>
+    </section>
+
+    <section class="form-panel" aria-labelledby="form-title">
+      <div class="card">
+        <div class="card-heading">
+          <p class="eyebrow">NEW MEMBER</p>
+          <h2 id="form-title">Create your account</h2>
+          <p>Enter your details below.</p>
+        </div>
+
+        <form id="registration-form" novalidate>
+          <div class="field">
+            <label for="full-name">Full name</label>
+            <input id="full-name" name="fullName" type="text" autocomplete="name" minlength="2" maxlength="100" required placeholder="e.g. Mary Chebet">
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" minlength="9" maxlength="20" required placeholder="e.g. 0712 345 678">
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="name@example.com">
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters">
+              <button class="show-password" type="button" data-password-toggle="password" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="confirm-password">Confirm password</label>
+            <div class="password-wrap">
+              <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Repeat your password">
+              <button class="show-password" type="button" data-password-toggle="confirm-password" aria-label="Show password confirmation">Show</button>
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="consent" type="checkbox" required>
+            <span>I confirm that the information provided is correct.</span>
+          </label>
+
+          <div id="form-message" class="message" role="status" aria-live="polite"></div>
+
+          <button id="register-button" class="primary-button" type="submit">Register</button>
+        </form>
+
+        <p class="account-link">Already registered? <a href="login.html">Sign in</a></p>
+        <p class="admin-link"><a href="admin.html">Administrator dashboard</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="register.js"></script>
+</body>
+</html>

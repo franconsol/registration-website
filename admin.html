@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Administrator registration dashboard">
+  <title>Registration Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="dashboard-header">
+    <div>
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h1>Registration Dashboard</h1>
+      <p>View people who registered through the website.</p>
+    </div>
+    <div class="header-actions">
+      <a class="secondary-button button-link" href="index.html">Open registration form</a>
+      <button id="admin-signout" class="secondary-button hidden" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <section id="admin-login-card" class="card compact-card admin-login-card" aria-labelledby="admin-login-title">
+      <div class="card-heading">
+        <p class="eyebrow">RESTRICTED AREA</p>
+        <h2 id="admin-login-title">Administrator sign in</h2>
+        <p>Only an account marked as an administrator can view registrations.</p>
+      </div>
+
+      <form id="admin-login-form" novalidate>
+        <div class="field">
+          <label for="admin-email">Admin email</label>
+          <input id="admin-email" type="email" autocomplete="email" required placeholder="admin@example.com">
+        </div>
+        <div class="field">
+          <label for="admin-password">Password</label>
+          <div class="password-wrap">
+            <input id="admin-password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+            <button class="show-password" type="button" data-password-toggle="admin-password" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <div id="admin-login-message" class="message" role="status" aria-live="polite"></div>
+        <button id="admin-login-button" class="primary-button" type="submit">Open dashboard</button>
+      </form>
+    </section>
+
+    <section id="dashboard-content" class="hidden">
+      <div class="summary-grid">
+        <article class="summary-card">
+          <span>Total registrations</span>
+          <strong id="total-registrations">0</strong>
+        </article>
+        <article class="summary-card">
+          <span>Registered today</span>
+          <strong id="today-registrations">0</strong>
+        </article>
+      </div>
+
+      <section class="table-card" aria-labelledby="registrations-title">
+        <div class="table-toolbar">
+          <div>
+            <h2 id="registrations-title">Registered members</h2>
+            <p id="last-refreshed">Not loaded yet</p>
+          </div>
+          <div class="toolbar-actions">
+            <input id="member-search" type="search" placeholder="Search name, email or phone" aria-label="Search registrations">
+            <button id="refresh-button" class="secondary-button" type="button">Refresh</button>
+            <button id="export-button" class="secondary-button" type="button">Export CSV</button>
+          </div>
+        </div>
+
+        <div id="dashboard-message" class="message" role="status" aria-live="polite"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Full name</th>
+                <th scope="col">Phone</th>
+                <th scope="col">Email</th>
+                <th scope="col">Role</th>
+                <th scope="col">Registered</th>
+              </tr>
+            </thead>
+            <tbody id="registrations-body">
+              <tr><td colspan="6" class="empty-state">No registrations loaded.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
